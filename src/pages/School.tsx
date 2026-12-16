@@ -82,6 +82,7 @@ const School = () => {
       <section className="relative py-24 md:py-32">
         <div className="absolute inset-0 z-0">
           <img
+            {...{ fetchpriority: "high" }}
             src={schoolBuilding}
             alt="Satya Shikha School"
             className="w-full h-full object-cover"
@@ -175,6 +176,7 @@ const School = () => {
             
             <div className="relative">
               <img
+                loading="lazy" decoding="async"
                 src={childrenPortrait}
                 alt="Happy students at Satya Shikha"
                 className="w-full rounded-3xl shadow-hover"
@@ -240,6 +242,7 @@ const School = () => {
               </div>
               <div>
                 <img
+                  loading="lazy" decoding="async"
                   src={childrenActivities}
                   alt="Interactive learning"
                   className="w-full rounded-2xl shadow-soft"
@@ -313,6 +316,7 @@ const School = () => {
             </div>
             <div>
               <img
+                loading="lazy" decoding="async"
                 src={communityGathering}
                 alt="Values in action"
                 className="w-full rounded-3xl shadow-hover"
@@ -344,6 +348,7 @@ const School = () => {
                 }`}
               >
                 <img
+                  loading="lazy" decoding="async"
                   src={image.src}
                   alt={image.alt}
                   className={`w-full object-cover transition-transform duration-500 group-hover:scale-110 ${

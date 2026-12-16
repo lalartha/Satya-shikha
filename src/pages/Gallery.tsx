@@ -85,6 +85,7 @@ const Gallery = () => {
                 onClick={() => setSelectedImage(item)}
               >
                 <img
+                  loading="lazy" decoding="async"
                   src={item.src}
                   alt={item.alt}
                   className={`w-full object-cover transition-transform duration-500 group-hover:scale-110 ${
@@ -126,6 +127,7 @@ const Gallery = () => {
             <X className="w-8 h-8" />
           </Button>
           <img
+            loading="lazy" decoding="async"
             src={selectedImage.src}
             alt={selectedImage.alt}
             className="max-w-full max-h-[85vh] rounded-lg shadow-2xl"

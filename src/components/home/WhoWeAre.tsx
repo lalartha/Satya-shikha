@@ -18,6 +18,7 @@ export function WhoWeAre() {
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-hover">
               <img
+                loading="lazy" decoding="async"
                 src={communityImage}
                 alt="Community gathering in Dahya village"
                 className="w-full h-[400px] lg:h-[500px] object-cover"

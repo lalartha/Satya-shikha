@@ -54,6 +54,7 @@ export function FeaturedStories() {
           <Link to="/gallery" className="group card-ngo overflow-hidden p-0 lg:row-span-2">
             <div className="relative h-64 lg:h-full overflow-hidden">
               <img
+                loading="lazy" decoding="async"
                 src={stories[0].image}
                 alt={stories[0].title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -86,6 +87,7 @@ export function FeaturedStories() {
             >
               <div className="relative h-48 sm:h-auto sm:w-48 flex-shrink-0 overflow-hidden">
                 <img
+                  loading="lazy" decoding="async"
                   src={story.image}
                   alt={story.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

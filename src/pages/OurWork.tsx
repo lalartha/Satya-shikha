@@ -82,6 +82,7 @@ const OurWork = () => {
       <section className="relative py-24 md:py-32">
         <div className="absolute inset-0 z-0">
           <img
+            {...{ fetchpriority: "high" }}
             src={heroImage}
             alt="Children engaged in activities"
             className="w-full h-full object-cover"
@@ -162,6 +163,7 @@ const OurWork = () => {
                 </div>
                 <div className={index % 2 === 1 ? "lg:order-1" : ""}>
                   <img
+                    loading="lazy" decoding="async"
                     src={program.image}
                     alt={program.title}
                     className="w-full rounded-3xl shadow-hover"
