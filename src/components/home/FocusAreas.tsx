@@ -56,6 +56,7 @@ export function FocusAreas() {
               {/* Image */}
               <div className="relative h-48 overflow-hidden">
                 <img
+                  loading="lazy" decoding="async"
                   src={area.image}
                   alt={area.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

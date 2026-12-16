@@ -68,6 +68,7 @@ const About = () => {
       <section className="relative py-24 md:py-32">
         <div className="absolute inset-0 z-0">
           <img
+            {...{ fetchpriority: "high" }}
             src={heroImage}
             alt="Children learning at Satya Shikha"
             className="w-full h-full object-cover"
@@ -123,6 +124,7 @@ const About = () => {
             </div>
             <div className="relative">
               <img
+                loading="lazy" decoding="async"
                 src={communityImage}
                 alt="Community gathering at Satya Shikha"
                 className="w-full rounded-3xl shadow-hover"

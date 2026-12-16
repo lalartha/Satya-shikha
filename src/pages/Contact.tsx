@@ -3,12 +3,9 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send, Heart } from "lucide-react";
 
 const Contact = () => {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,20 +20,11 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. We'll get back to you soon.",
-    });
-
-    setFormData({ name: "", email: "", phone: "", message: "" });
-    setIsSubmitting(false);
+    const { name, email, phone, message } = formData;
+    const body = [message, "", name, email, phone].join("\r\n");
+    window.location.href = `mailto:info@satyashikha.org?subject=Website%20enquiry&body=${encodeURIComponent(body)}`;
   };
 
   const whatsappNumber = "918658675196";
@@ -226,17 +214,13 @@ const Contact = () => {
                   variant="default"
                   size="lg"
                   className="w-full"
-                  disabled={isSubmitting}
                 >
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      <Send className="w-5 h-5 mr-2" />
-                      Send Message
-                    </>
-                  )}
+                  <Send className="w-5 h-5 mr-2" />
+                  Open Email Draft
                 </Button>
+                <p className="text-sm text-muted-foreground">
+                  Review and send in your email app. If it doesn't open, email info@satyashikha.org directly.
+                </p>
               </form>
             </div>
           </div>

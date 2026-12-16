@@ -9,6 +9,7 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
+          {...{ fetchpriority: "high" }}
           src={heroImage}
           alt="Children learning together under a tree in Dahya village"
           className="w-full h-full object-cover"
