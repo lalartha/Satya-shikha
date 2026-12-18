@@ -1,30 +1,48 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Heart, Lightbulb, Users, Leaf, Palette, BookOpen, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-children-learning.jpg";
-import communityImage from "@/assets/community-gathering.jpg";
+import { Heart, Lightbulb, Users, Leaf, Palette, BookOpen, ArrowRight, Newspaper } from "lucide-react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import type { MediaKey } from "@/data/media";
 
-const timelineEvents = [
+const timelineEvents: {
+  year: string;
+  title: string;
+  description: string;
+  mediaKey: MediaKey;
+  caption: string;
+}[] = [
   {
     year: "2001",
     title: "The Beginning",
-    description: "Satya Shikha Children's Education Centre was launched by a group of passionate local educators and volunteers in Dahya village. Around 56 children joined in the first days, gathering under trees and in community spaces to learn.",
+    description:
+      "Satya Shikha Children's Education Centre was launched by a group of passionate local educators and volunteers in Dahya village. Around 56 children joined in the first days, gathering under trees and in community spaces to learn.",
+    mediaKey: "j2",
+    caption: "Archival photograph from early community gatherings in Dahya",
   },
   {
-    year: "2001-2003",
+    year: "2001–2003",
     title: "Taking Root",
-    description: "The initiative grew organically as more families recognized the value of joyful, community-based learning. Local volunteers dedicated their time to teaching reading, writing, and values to children of all ages.",
+    description:
+      "The initiative grew organically as more families recognized the value of joyful, community-based learning. Local volunteers dedicated their time to teaching reading, writing, and values to children of all ages.",
+    mediaKey: "j6",
+    caption: "Archival group photograph of families and children from the early years",
   },
   {
-    year: "2003-2012",
+    year: "2003–2012",
     title: "Growing Together",
-    description: "Satya Shikha evolved into a broader community learning space. Hundreds of children passed through our doors, learning not just academics but life skills, creativity, and the importance of community service.",
+    description:
+      "Satya Shikha evolved into a broader community learning space. Alongside children's education, the Satyashikha Computer Training Centre was established on 1st January, 2008 in Dahya (managed by SHEVAM) to support youth learning and skills.",
+    mediaKey: "j5",
+    caption: "Satyashikha Computer Training Centre — Estd. 1st January, 2008",
   },
   {
-    year: "2012-Present",
+    year: "2012–Present",
     title: "A Living Classroom",
-    description: "The initiative has matured into a comprehensive learning center with structured programs, cultural activities, and community awareness initiatives. We continue to experiment with open, value-based education approaches.",
+    description:
+      "The initiative has matured into a community-rooted learning center with regular classes, cultural gatherings, and annual education development symposiums in Dahya.",
+    mediaKey: "j3",
+    caption: "Archival photograph of a ceremonial lamp lighting at a community programme",
   },
 ];
 
@@ -65,26 +83,26 @@ const About = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-20 sm:py-24 md:py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            {...{ fetchpriority: "high" }}
-            src={heroImage}
-            alt="Children learning at Satya Shikha"
-            className="w-full h-full object-cover"
+          <ResponsiveImage
+            mediaKey="j4"
+            sizes="100vw"
+            priority
+            className="w-full h-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-hero-overlay/95 via-hero-overlay/80 to-hero-overlay/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-hero-overlay/95 via-hero-overlay/85 to-hero-overlay/65" />
         </div>
-        
+
         <div className="container-ngo relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-2 bg-accent/90 text-accent-foreground rounded-full text-sm font-medium mb-6">
+            <span className="inline-block px-4 py-2 bg-accent/95 text-accent-foreground rounded-full text-sm font-medium mb-6">
               Our Story
             </span>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
               The Journey of Satya Shikha
             </h1>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed">
+            <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed">
               From a dream shared by a few dedicated individuals to a vibrant community 
               learning center — this is the story of how a village came together to 
               give its children the gift of education and hope.
@@ -96,7 +114,7 @@ const About = () => {
       {/* Introduction */}
       <section className="section-padding bg-background">
         <div className="container-ngo">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
                 A Community's Promise to Its Children
@@ -123,12 +141,16 @@ const About = () => {
               </div>
             </div>
             <div className="relative">
-              <img
-                loading="lazy" decoding="async"
-                src={communityImage}
-                alt="Community gathering at Satya Shikha"
-                className="w-full rounded-3xl shadow-hover"
-              />
+              <div className="rounded-3xl overflow-hidden shadow-hover aspect-[16/10]">
+                <ResponsiveImage
+                  mediaKey="j1"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground mt-3 text-center">
+                Archival photograph: women and community members at an early gathering
+              </p>
             </div>
           </div>
         </div>
@@ -152,7 +174,7 @@ const About = () => {
               {timelineEvents.map((event, index) => (
                 <div
                   key={event.year}
-                  className={`relative flex items-start gap-8 ${
+                  className={`relative flex flex-col md:flex-row items-start gap-6 md:gap-8 ${
                     index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   }`}
                 >
@@ -160,7 +182,11 @@ const About = () => {
                   <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full -translate-x-1/2 mt-2 ring-4 ring-background" />
 
                   {/* Content */}
-                  <div className={`ml-12 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"}`}>
+                  <div
+                    className={`ml-10 md:ml-0 md:w-1/2 ${
+                      index % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"
+                    }`}
+                  >
                     <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-sm font-medium rounded-full mb-3">
                       {event.year}
                     </span>
@@ -172,8 +198,25 @@ const About = () => {
                     </p>
                   </div>
 
-                  {/* Spacer for alternating layout */}
-                  <div className="hidden md:block md:w-1/2" />
+                  {/* Archival Photo */}
+                  <div
+                    className={`ml-10 md:ml-0 w-[calc(100%-2.5rem)] md:w-1/2 ${
+                      index % 2 === 0 ? "md:pl-12" : "md:pr-12"
+                    }`}
+                  >
+                    <figure className="bg-card rounded-2xl overflow-hidden shadow-soft border border-border/50">
+                      <div className="aspect-[16/10] overflow-hidden">
+                        <ResponsiveImage
+                          mediaKey={event.mediaKey}
+                          sizes="(max-width: 768px) 100vw, 45vw"
+                          className="w-full h-full"
+                        />
+                      </div>
+                      <figcaption className="px-4 py-2.5 text-xs text-muted-foreground">
+                        {event.caption}
+                      </figcaption>
+                    </figure>
+                  </div>
                 </div>
               ))}
             </div>
@@ -181,8 +224,49 @@ const About = () => {
         </div>
       </section>
 
-      {/* Vision & Values */}
+      {/* People Behind Satya Shikha */}
       <section className="section-padding bg-background">
+        <div className="container-ngo">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+            <div className="order-2 lg:order-1">
+              <div className="rounded-3xl overflow-hidden shadow-hover aspect-[4/3]">
+                <ResponsiveImage
+                  mediaKey="peopleBehind"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full"
+                />
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <span className="inline-block text-accent font-medium mb-2">Community Stewards</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+                The People Behind Satya Shikha
+              </h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
+                <p>
+                  Satya Shikha has always been sustained by local educators, volunteers, 
+                  parents, and well-wishers from Dahya and neighboring communities who 
+                  give their time, guidance, and care to keep learning alive.
+                </p>
+                <p>
+                  From daily classroom teaching to organizing annual education development 
+                  symposiums and community workshops, every milestone is shaped by people 
+                  working together in service of the village's children.
+                </p>
+              </div>
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/gallery?category=Press" className="inline-flex items-center gap-2">
+                  <Newspaper className="w-4 h-4" />
+                  View Press & Media Coverage
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vision & Values */}
+      <section className="section-padding bg-muted">
         <div className="container-ngo">
           {/* Vision */}
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -228,13 +312,13 @@ const About = () => {
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
             Join Our Journey
           </h2>
-          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-primary-foreground/85 max-w-2xl mx-auto mb-8">
             Whether you want to volunteer, visit, or simply learn more about our work, 
             we'd love to hear from you. Together, we can continue nurturing the 
             dreams of Dahya's children.
           </p>
           <Button variant="accent" size="xl" asChild>
-            <Link to="/contact" className="flex items-center gap-2">
+            <Link to="/contact" className="inline-flex items-center gap-2">
               Get in Touch <ArrowRight className="w-5 h-5" />
             </Link>
           </Button>

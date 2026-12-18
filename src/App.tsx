@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 
 const About = lazy(() => import("./pages/About"));
@@ -11,6 +12,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => (
   <BrowserRouter>
+    <ScrollToTop />
     <Suspense fallback={<p role="status" className="p-8 text-center">Loading…</p>}>
       <Routes>
         <Route path="/" element={<Index />} />

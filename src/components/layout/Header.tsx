@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,33 +17,39 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border shadow-sm">
       <div className="container-ngo">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-lg md:text-xl transition-transform group-hover:scale-110">
+          <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-lg md:text-xl transition-transform group-hover:scale-105">
               स
             </div>
-            <div className="hidden sm:block">
-              <h1 className="font-display text-lg md:text-xl font-semibold text-foreground leading-tight">
+            <div>
+              <span className="block font-display text-base sm:text-lg md:text-xl font-semibold text-foreground leading-tight">
                 Satya Shikha
-              </h1>
-              <p className="text-xs text-muted-foreground -mt-0.5">Dahya Village, Odisha</p>
+              </span>
+              <span className="hidden sm:block text-xs text-muted-foreground -mt-0.5">
+                Dahya Village, Odisha
+              </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                  "px-3.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap",
                   isActive(item.path)
                     ? "bg-primary text-primary-foreground"
                     : "text-foreground hover:bg-muted"
@@ -55,7 +61,7 @@ export function Header() {
           </nav>
 
           {/* CTA Button - Desktop */}
-          <div className="hidden lg:block">
+          <div className="hidden lg:block flex-shrink-0">
             <Button variant="accent" size="lg" asChild>
               <Link to="/contact">Get Involved</Link>
             </Button>
@@ -63,11 +69,14 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <Button
+            type="button"
             variant="ghost"
             size="icon"
-            className="lg:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            className="lg:hidden h-11 w-11"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
@@ -75,15 +84,19 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-2">
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="lg:hidden py-4 border-t border-border bg-background max-h-[calc(100vh-4rem)] overflow-y-auto"
+          >
+            <div className="flex flex-col gap-1.5">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={() => setIsMenuOpen(false)}
                   className={cn(
-                    "px-4 py-3 rounded-lg text-base font-medium transition-colors",
+                    "px-4 py-3 min-h-[44px] flex items-center rounded-lg text-base font-medium transition-colors",
                     isActive(item.path)
                       ? "bg-primary text-primary-foreground"
                       : "text-foreground hover:bg-muted"
@@ -93,7 +106,7 @@ export function Header() {
                 </Link>
               ))}
               <div className="pt-2">
-                <Button variant="accent" size="lg" className="w-full" asChild>
+                <Button variant="accent" size="lg" className="w-full min-h-[48px]" asChild>
                   <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
                     Get Involved
                   </Link>
