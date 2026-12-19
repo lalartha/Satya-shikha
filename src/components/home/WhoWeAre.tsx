@@ -15,29 +15,37 @@ export function WhoWeAre() {
       <div className="container-ngo">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Image */}
-          <div className="relative pb-6 sm:pb-8">
-            <div className="relative rounded-3xl overflow-hidden shadow-hover aspect-[16/10] sm:aspect-[16/11] lg:aspect-[4/3]">
+          <div className="relative sm:pb-6">
+            <div className="relative rounded-xl overflow-hidden shadow-card aspect-[16/10] sm:aspect-[16/11] lg:aspect-[4/3]">
               <ResponsiveImage
                 mediaKey="schoolGroup"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay/30 to-transparent" />
             </div>
 
-            {/* Floating Stats Card */}
-            <div className="absolute bottom-0 right-3 sm:right-6 bg-card rounded-2xl shadow-card p-4 sm:p-6 max-w-[235px] sm:max-w-[270px] border border-border/50">
-              <p className="text-xs sm:text-sm text-muted-foreground mb-1">Founded in</p>
-              <p className="font-display text-2xl sm:text-3xl font-bold text-primary">2001</p>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-snug">
-                as Satya Shikha Children's Education Centre
+            {/* Founding Callout: stacked cleanly below on mobile, floating on sm+ */}
+            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-0 sm:right-5 bg-card rounded-lg border-l-4 border-accent shadow-card px-4 py-3.5 sm:px-5 sm:py-4 w-full sm:w-auto sm:max-w-[260px] flex items-center gap-4 sm:block">
+              <p className="font-display text-2xl sm:text-3xl font-bold text-primary sm:hidden flex-shrink-0">
+                2001
               </p>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground sm:mb-0.5">
+                  Founded in
+                </p>
+                <p className="hidden sm:block font-display text-3xl font-bold text-primary leading-tight">
+                  2001
+                </p>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-snug">
+                  as Satya Shikha Children's Education Centre
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Content */}
           <div>
-            <span className="inline-block text-accent font-medium mb-2">Who We Are</span>
+            <span className="eyebrow-label">Who We Are</span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
               A Village's Dream for Its Children
             </h2>
@@ -68,22 +76,26 @@ export function WhoWeAre() {
           </div>
         </div>
 
-        {/* Impact Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-14 md:mt-16">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="card-ngo flex items-center gap-4 p-6"
-            >
-              <div className="w-14 h-14 rounded-full bg-secondary flex-shrink-0 flex items-center justify-center">
-                <stat.icon className="w-7 h-7 text-primary" />
+        {/* Impact Stats — editorial divider strip */}
+        <div className="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-border/80">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x sm:divide-border/80">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-center sm:flex-col sm:text-center gap-4 sm:gap-2 px-0 sm:px-6 lg:px-10"
+              >
+                <stat.icon className="w-5 h-5 text-accent flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-3xl md:text-4xl font-bold text-primary leading-tight">
+                    {stat.number}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground font-medium mt-0.5">
+                    {stat.label}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-display text-3xl font-bold text-primary">{stat.number}</p>
-                <p className="text-muted-foreground">{stat.label}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

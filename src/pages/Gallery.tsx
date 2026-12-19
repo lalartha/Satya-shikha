@@ -105,18 +105,24 @@ const Gallery = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative py-16 sm:py-20 md:py-28 bg-primary">
-        <div className="container-ngo relative z-10 text-center">
-          <span className="inline-block px-4 py-2 bg-accent/95 text-accent-foreground rounded-full text-sm font-medium mb-6">
-            Photo & Press Archive
-          </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-            Moments of Joy & Recognition
-          </h1>
-          <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed max-w-2xl mx-auto">
-            Authentic photographs from our classrooms, village gatherings, archival memories, 
-            and regional newspaper coverage in Odisha.
-          </p>
+      <section className="relative py-20 sm:py-24 md:py-28 bg-gradient-to-br from-primary via-primary to-[hsl(155_45%_16%)] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_85%_25%,hsl(var(--accent))_0%,transparent_48%)]"
+        />
+        <div className="container-ngo relative z-10">
+          <div className="max-w-2xl">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent mb-4">
+              Photo &amp; Press Archive
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground leading-[1.14] mb-5">
+              Moments of Joy &amp; Recognition
+            </h1>
+            <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed">
+              Authentic photographs from our classrooms, village gatherings, archival memories, 
+              and regional newspaper coverage in Odisha.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -159,7 +165,7 @@ const Gallery = () => {
                     <ResponsiveImage
                       mediaKey={key}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay/85 via-hero-overlay/15 to-transparent sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity flex items-end">
                       <div className="p-4 w-full">
@@ -212,13 +218,13 @@ const Gallery = () => {
                     type="button"
                     onClick={() => openPressCutting(cutting)}
                     aria-label={`Expand ${cutting.newspaper} cutting from ${cutting.publishedDate}`}
-                    className="group relative aspect-[4/3] w-full bg-secondary/40 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group relative aspect-[4/3] w-full bg-card overflow-hidden border-b border-border/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <ResponsiveImage
                       mediaKey={cutting.mediaKey}
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       objectFit="contain"
-                      className="w-full h-full p-2 transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium shadow">
                       <ZoomIn className="w-3.5 h-3.5" />
@@ -264,13 +270,13 @@ const Gallery = () => {
                       type="button"
                       onClick={() => openPressCutting(cutting)}
                       aria-label={`Expand ${cutting.headlineEnglish}`}
-                      className="group relative w-full sm:w-44 aspect-[4/3] flex-shrink-0 rounded-xl overflow-hidden bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group relative w-full sm:w-44 aspect-[4/3] flex-shrink-0 rounded-xl overflow-hidden bg-card border border-border/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <ResponsiveImage
                         mediaKey={cutting.mediaKey}
                         sizes="(max-width: 640px) 100vw, 180px"
                         objectFit="contain"
-                        className="w-full h-full p-1.5 transition-transform duration-300 group-hover:scale-105"
+                        className="w-full h-full p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                       <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/90 text-primary-foreground text-[11px] font-medium">
                         <ZoomIn className="w-3 h-3" /> Read

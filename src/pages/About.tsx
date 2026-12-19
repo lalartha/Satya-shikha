@@ -96,10 +96,10 @@ const About = () => {
 
         <div className="container-ngo relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-2 bg-accent/95 text-accent-foreground rounded-full text-sm font-medium mb-6">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Our Story
-            </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground leading-[1.14] mb-5">
               The Journey of Satya Shikha
             </h1>
             <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed">
@@ -141,14 +141,14 @@ const About = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-hover aspect-[16/10]">
+              <div className="rounded-xl overflow-hidden shadow-card aspect-[16/10]">
                 <ResponsiveImage
                   mediaKey="j1"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full"
                 />
               </div>
-              <p className="text-xs text-muted-foreground mt-3 text-center">
+              <p className="font-display italic text-xs text-muted-foreground mt-3 text-center">
                 Archival photograph: women and community members at an early gathering
               </p>
             </div>
@@ -204,7 +204,7 @@ const About = () => {
                       index % 2 === 0 ? "md:pl-12" : "md:pr-12"
                     }`}
                   >
-                    <figure className="bg-card rounded-2xl overflow-hidden shadow-soft border border-border/50">
+                    <figure className="bg-card rounded-xl overflow-hidden shadow-soft border border-border/60">
                       <div className="aspect-[16/10] overflow-hidden">
                         <ResponsiveImage
                           mediaKey={event.mediaKey}
@@ -212,7 +212,7 @@ const About = () => {
                           className="w-full h-full"
                         />
                       </div>
-                      <figcaption className="px-4 py-2.5 text-xs text-muted-foreground">
+                      <figcaption className="px-4 py-2.5 font-display italic text-xs text-muted-foreground">
                         {event.caption}
                       </figcaption>
                     </figure>
@@ -229,7 +229,7 @@ const About = () => {
         <div className="container-ngo">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <div className="rounded-3xl overflow-hidden shadow-hover aspect-[4/3]">
+              <div className="rounded-xl overflow-hidden shadow-card aspect-[4/3]">
                 <ResponsiveImage
                   mediaKey="peopleBehind"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -266,10 +266,10 @@ const About = () => {
       </section>
 
       {/* Vision & Values */}
-      <section className="section-padding bg-muted">
+      <section className="section-padding bg-secondary/35">
         <div className="container-ngo">
           {/* Vision */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
             <span className="inline-block text-accent font-medium mb-2">Our Vision</span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
               Every Child, Every Dream
@@ -282,21 +282,21 @@ const About = () => {
             </p>
           </div>
 
-          {/* Values */}
-          <div>
-            <h3 className="font-display text-2xl font-semibold text-foreground text-center mb-8">
+          {/* Values — open editorial grid with hairline dividers */}
+          <div className="pt-12 border-t border-border/80">
+            <h3 className="font-display text-2xl font-semibold text-foreground text-center mb-10">
               Our Core Values
             </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
               {values.map((value) => (
-                <div key={value.title} className="card-ngo text-center">
-                  <div className="w-14 h-14 rounded-full bg-secondary mx-auto mb-4 flex items-center justify-center">
-                    <value.icon className="w-7 h-7 text-primary" />
+                <div key={value.title} className="pt-5 border-t border-primary/25">
+                  <div className="flex items-center gap-3 mb-3">
+                    <value.icon className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
+                    <h4 className="font-display text-lg font-semibold text-foreground">
+                      {value.title}
+                    </h4>
                   </div>
-                  <h4 className="font-display text-lg font-semibold text-foreground mb-2">
-                    {value.title}
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed">
                     {value.description}
                   </p>
                 </div>

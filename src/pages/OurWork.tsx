@@ -101,10 +101,10 @@ const OurWork = () => {
 
         <div className="container-ngo relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-2 bg-accent/95 text-accent-foreground rounded-full text-sm font-medium mb-6">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Our Programs
-            </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground leading-[1.14] mb-5">
               What We Do
             </h1>
             <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed">
@@ -169,7 +169,7 @@ const OurWork = () => {
                   </ul>
                 </div>
                 <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                  <div className="rounded-3xl overflow-hidden shadow-hover aspect-[16/10] sm:aspect-[4/3]">
+                  <div className="rounded-xl overflow-hidden shadow-card aspect-[16/10] sm:aspect-[4/3]">
                     <ResponsiveImage
                       mediaKey={program.mediaKey}
                       sizes="(max-width: 1024px) 100vw, 50vw"

@@ -56,8 +56,8 @@
     --shadow-hover: 0 12px 40px -8px hsl(30 15% 12% / 0.18);
 
     /* Typography */
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Lora', Georgia, serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
 
     /* Sidebar defaults */
     --sidebar-background: 40 25% 95%;
@@ -126,10 +126,12 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -143,19 +145,23 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105;
+    @apply inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-full transition-colors duration-200 hover:bg-primary/90 hover:shadow-md;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-accent-foreground font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105;
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-accent-foreground font-medium rounded-full transition-colors duration-200 hover:bg-accent/90 hover:shadow-md;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-medium rounded-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-medium rounded-full transition-colors duration-200 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .eyebrow-label {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent mb-2.5;
   }
 
   .card-ngo {
-    @apply bg-card rounded-2xl p-6 shadow-soft transition-all duration-300 hover:shadow-hover hover:-translate-y-1;
+    @apply bg-card rounded-xl p-6 shadow-soft border border-border/60 transition-all duration-300 hover:shadow-card;
   }
 
   .text-balance {
@@ -168,80 +174,20 @@
 }
 
 @layer utilities {
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.4s ease-out forwards;
-  }
-
-  .animation-delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .animation-delay-400 {
-    animation-delay: 400ms;
+  .text-balance {
+    text-wrap: balance;
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.5);
 }

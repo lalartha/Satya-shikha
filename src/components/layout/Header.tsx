@@ -29,9 +29,13 @@ export function Header() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-lg md:text-xl transition-transform group-hover:scale-105">
-              स
-            </div>
+            <img
+              src="/images/logo-transparent.png"
+              alt="Satya Shikha logo"
+              width={48}
+              height={48}
+              className="w-10 h-10 md:w-12 md:h-12 object-contain flex-shrink-0"
+            />
             <div>
               <span className="block font-display text-base sm:text-lg md:text-xl font-semibold text-foreground leading-tight">
                 Satya Shikha
@@ -49,10 +53,10 @@ export function Header() {
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  "px-3.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap",
+                  "relative px-3.5 xl:px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap rounded-md",
                   isActive(item.path)
-                    ? "bg-primary text-primary-foreground"
-                    : "text-foreground hover:bg-muted"
+                    ? "text-primary font-semibold after:absolute after:bottom-0 after:left-3.5 after:right-3.5 after:h-0.5 after:bg-primary after:rounded-full"
+                    : "text-foreground/85 hover:text-primary"
                 )}
               >
                 {item.name}

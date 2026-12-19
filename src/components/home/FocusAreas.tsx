@@ -41,8 +41,8 @@ export function FocusAreas() {
     <section className="section-padding bg-background">
       <div className="container-ngo">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="inline-block text-accent font-medium mb-2">What We Do</span>
+        <div className="max-w-2xl mb-12">
+          <span className="eyebrow-label">What We Do</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
             Our Focus Areas
           </h2>
@@ -52,40 +52,40 @@ export function FocusAreas() {
           </p>
         </div>
 
-        {/* Cards Grid */}
+        {/* Cards Grid — clean unobstructed documentary photographs */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {focusAreas.map((area) => (
             <Link
               key={area.title}
               to={area.link}
-              className="group card-ngo overflow-hidden p-0 flex flex-col"
+              className="group flex flex-col h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              {/* Image */}
-              <div className="relative aspect-[16/10] overflow-hidden">
+              {/* Unobstructed Image */}
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted mb-5 shadow-soft">
                 <ResponsiveImage
                   mediaKey={area.mediaKey}
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay/60 to-transparent" />
-                <div className="absolute bottom-4 left-4">
-                  <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center shadow-sm">
-                    <area.icon className="w-6 h-6 text-accent-foreground" />
-                  </div>
-                </div>
               </div>
 
               {/* Content */}
-              <div className="p-6 flex-1 flex flex-col">
-                <h3 className="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+              <div className="flex-1 flex flex-col">
+                <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-[0.1em] mb-2">
+                  <area.icon className="w-4 h-4 text-accent flex-shrink-0" aria-hidden="true" />
+                  <span>Focus Area</span>
+                </div>
+                <h3 className="font-display text-xl font-semibold text-foreground leading-snug mb-3 md:min-h-[3.5rem] flex items-start group-hover:text-primary transition-colors">
                   {area.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
+                <p className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed mb-5 flex-1">
                   {area.description}
                 </p>
-                <span className="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                  Learn More <ArrowRight className="w-4 h-4" />
-                </span>
+                <div className="mt-auto pt-3.5 border-t border-border/80">
+                  <span className="inline-flex items-center gap-2 text-primary font-semibold text-sm group-hover:gap-3 transition-all">
+                    Learn More <ArrowRight className="w-4 h-4" />
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

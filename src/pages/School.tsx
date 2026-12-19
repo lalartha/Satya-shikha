@@ -16,10 +16,19 @@ import {
   Phone,
   FileText,
   MessageCircle,
+  Mail,
+  Check,
 } from "lucide-react";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { ImageLightbox, type LightboxItem } from "@/components/ImageLightbox";
 import { MEDIA, type MediaKey } from "@/data/media";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+  WHATSAPP_MESSAGES,
+  buildMailtoHref,
+  buildWhatsAppHref,
+} from "@/lib/contact";
 
 const subjects = [
   "Odia Language & Literature",
@@ -70,6 +79,15 @@ const values = [
   "Kindness and empathy",
 ];
 
+const computerEquipment = [
+  "Desktop computers",
+  "CPUs / system units",
+  "Laptops",
+  "Computer monitors",
+  "Keyboards & computer mice",
+  "Working peripherals & learning accessories",
+];
+
 const schoolGalleryKeys: MediaKey[] = [
   "schoolGroup",
   "classroomLearning",
@@ -105,10 +123,10 @@ const School = () => {
 
         <div className="container-ngo relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-2 bg-accent/95 text-accent-foreground rounded-full text-sm font-medium mb-6">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Satya Shikha School
-            </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground leading-[1.14] mb-5">
               A Living Classroom in Dahya
             </h1>
             <p className="text-base sm:text-lg text-primary-foreground/90 leading-relaxed mb-8">
@@ -151,26 +169,34 @@ const School = () => {
                 education with a focus on holistic development.
               </p>
 
-              <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                <div className="card-ngo">
-                  <Users className="w-8 h-8 text-primary mb-2" />
-                  <h4 className="font-semibold text-foreground">Age Group</h4>
-                  <p className="text-muted-foreground text-sm">5 to 14 years</p>
+              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5 mb-8 pt-6 border-t border-border/80">
+                <div className="flex items-start gap-3">
+                  <Users className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <h4 className="font-semibold text-foreground">Age Group</h4>
+                    <p className="text-muted-foreground text-sm">5 to 14 years</p>
+                  </div>
                 </div>
-                <div className="card-ngo">
-                  <Clock className="w-8 h-8 text-primary mb-2" />
-                  <h4 className="font-semibold text-foreground">School Timings</h4>
-                  <p className="text-muted-foreground text-sm">9:00 AM - 3:00 PM</p>
+                <div className="flex items-start gap-3">
+                  <Clock className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <h4 className="font-semibold text-foreground">School Timings</h4>
+                    <p className="text-muted-foreground text-sm">9:00 AM - 3:00 PM</p>
+                  </div>
                 </div>
-                <div className="card-ngo">
-                  <BookOpen className="w-8 h-8 text-primary mb-2" />
-                  <h4 className="font-semibold text-foreground">Classes</h4>
-                  <p className="text-muted-foreground text-sm">Pre-primary to Class 8</p>
+                <div className="flex items-start gap-3">
+                  <BookOpen className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <h4 className="font-semibold text-foreground">Classes</h4>
+                    <p className="text-muted-foreground text-sm">Pre-primary to Class 8</p>
+                  </div>
                 </div>
-                <div className="card-ngo">
-                  <Calendar className="w-8 h-8 text-primary mb-2" />
-                  <h4 className="font-semibold text-foreground">Session</h4>
-                  <p className="text-muted-foreground text-sm">April to March</p>
+                <div className="flex items-start gap-3">
+                  <Calendar className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <h4 className="font-semibold text-foreground">Session</h4>
+                    <p className="text-muted-foreground text-sm">April to March</p>
+                  </div>
                 </div>
               </div>
 
@@ -205,13 +231,13 @@ const School = () => {
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <a
-                      href="tel:+918658675196"
+                      href={`tel:${CONTACT_PHONE_E164}`}
                       className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline"
                     >
-                      <Phone className="w-4 h-4" /> Call +91 8658675196
+                      <Phone className="w-4 h-4" /> Call {CONTACT_PHONE_DISPLAY}
                     </a>
                     <a
-                      href="https://wa.me/918658675196?text=Hello!%20I%20would%20like%20to%20enquire%20about%20school%20admissions%20at%20Satya%20Shikha."
+                      href={buildWhatsAppHref(WHATSAPP_MESSAGES.admissions)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-primary font-medium hover:underline"
@@ -224,7 +250,7 @@ const School = () => {
             </div>
 
             <div className="relative flex justify-center">
-              <div className="w-full max-w-md rounded-3xl overflow-hidden shadow-hover aspect-[3/4]">
+              <div className="w-full max-w-md rounded-xl overflow-hidden shadow-card aspect-[3/4]">
                 <ResponsiveImage
                   mediaKey="kidsCourtyard"
                   sizes="(max-width: 1024px) 90vw, 448px"
@@ -250,18 +276,18 @@ const School = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {subjects.map((subject) => (
               <div
                 key={subject}
-                className="card-ngo text-center py-5 px-4 flex items-center justify-center"
+                className="border border-border/80 bg-background rounded-xl py-4 px-4 flex items-center justify-center text-center"
               >
-                <p className="font-medium text-foreground text-sm sm:text-base">{subject}</p>
+                <p className="font-medium text-foreground text-sm sm:text-[15px]">{subject}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 p-6 sm:p-8 bg-secondary rounded-3xl">
+          <div className="mt-12 p-6 sm:p-8 bg-secondary/45 border border-border/60 rounded-xl">
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div>
                 <h3 className="font-display text-2xl font-semibold text-foreground mb-4">
@@ -303,7 +329,7 @@ const School = () => {
       </section>
 
       {/* Activities Section */}
-      <section className="section-padding bg-muted">
+      <section className="section-padding bg-secondary/35">
         <div className="container-ngo">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-block text-accent font-medium mb-2">Beyond the Classroom</span>
@@ -317,17 +343,17 @@ const School = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
             {activities.map((activity) => (
-              <div key={activity.title} className="card-ngo flex gap-4">
-                <div className="w-14 h-14 rounded-full bg-secondary flex-shrink-0 flex items-center justify-center">
-                  <activity.icon className="w-7 h-7 text-primary" />
+              <div key={activity.title} className="pt-6 border-t border-primary/20 flex gap-4">
+                <div className="w-11 h-11 rounded-full bg-background border border-border/70 flex-shrink-0 flex items-center justify-center">
+                  <activity.icon className="w-5 h-5 text-primary" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-1.5">
                     {activity.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed">
                     {activity.description}
                   </p>
                 </div>
@@ -363,12 +389,94 @@ const School = () => {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl overflow-hidden shadow-hover aspect-[16/9]">
+            <div className="rounded-xl overflow-hidden shadow-card aspect-[16/9]">
               <ResponsiveImage
                 mediaKey="morningPrayer"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full h-full"
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Computer & Digital Equipment Donation Initiative */}
+      <section
+        id="donate-computers"
+        className="section-padding bg-secondary/45 border-y border-border/70"
+        style={{ scrollMarginTop: "100px" }}
+      >
+        <div className="container-ngo">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <span className="eyebrow-label">Digital Learning Initiative</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-5">
+                Give a Computer. Open a World of Possibilities.
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Have an unused computer or laptop at home or at work? Your working 
+                digital equipment could help children at Satya Shikha gain access to 
+                computers and explore new learning opportunities.
+              </p>
+
+              <p className="text-sm font-semibold text-foreground mb-3">
+                Working equipment we welcome:
+              </p>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mb-5">
+                {computerEquipment.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-sm text-muted-foreground border-l-2 border-primary/40 pl-3.5 mb-7">
+                Both complete computer systems and individual working components are 
+                welcome. Please share only equipment that is in working condition and 
+                suitable for reuse.
+              </p>
+
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <Button variant="default" size="lg" asChild>
+                  <a
+                    href={buildWhatsAppHref(WHATSAPP_MESSAGES.computerDonation)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    Donate Computer Equipment
+                  </a>
+                </Button>
+                <Button variant="outline" size="lg" asChild>
+                  <a
+                    href={buildMailtoHref(
+                      "Computer Equipment Donation – Satya Shikha",
+                      "Hello Satya Shikha,\r\n\r\nI would like to know more about donating working computer equipment to Satya Shikha. Could you please share the details?"
+                    )}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <Mail className="w-5 h-5" />
+                    Email About Donation
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div>
+              <figure className="bg-card rounded-xl overflow-hidden shadow-card border border-border/60">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <ResponsiveImage
+                    mediaKey="j5"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="w-full h-full"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 font-display italic text-xs text-muted-foreground">
+                  Archival photograph: Satyashikha Computer Training Centre in Dahya — established 1st January, 2008.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -399,7 +507,7 @@ const School = () => {
                 <ResponsiveImage
                   mediaKey={key}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex items-end p-4">
                   <p className="text-primary-foreground text-sm font-medium">
@@ -445,9 +553,9 @@ const School = () => {
               </Link>
             </Button>
             <Button variant="heroOutline" size="xl" asChild>
-              <a href="tel:+918658675196" className="flex items-center justify-center gap-2">
+              <a href={`tel:${CONTACT_PHONE_E164}`} className="flex items-center justify-center gap-2">
                 <Phone className="w-5 h-5" />
-                Call: +91 8658675196
+                Call: {CONTACT_PHONE_DISPLAY}
               </a>
             </Button>
           </div>

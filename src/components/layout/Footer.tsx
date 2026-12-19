@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
 import { Heart, Mail, Phone, MapPin } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+  buildMailtoHref,
+} from "@/lib/contact";
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -18,9 +24,13 @@ export function Footer() {
           {/* About */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-primary-foreground/20 flex items-center justify-center font-display font-bold text-xl">
-                स
-              </div>
+              <img
+                src="/images/logo-transparent.png"
+                alt="Satya Shikha logo"
+                width={44}
+                height={44}
+                className="w-11 h-11 object-contain flex-shrink-0"
+              />
               <div>
                 <h3 className="font-display text-xl font-semibold">Satya Shikha</h3>
                 <p className="text-sm opacity-80">Learning, Dignity and Hope</p>
@@ -63,14 +73,20 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 opacity-80" />
-                <a href="tel:+918658675196" className="opacity-80 hover:opacity-100 transition-opacity">
-                  +91 8658675196
+                <a href={`tel:${CONTACT_PHONE_E164}`} className="opacity-80 hover:opacity-100 transition-opacity">
+                  {CONTACT_PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 opacity-80" />
-                <a href="mailto:info@satyashikha.org" className="opacity-80 hover:opacity-100 transition-opacity">
-                  info@satyashikha.org
+                <a
+                  href={buildMailtoHref(
+                    "Website Enquiry – Satya Shikha",
+                    "Hello Satya Shikha,\r\n\r\nI would like to connect with your organisation."
+                  )}
+                  className="opacity-80 hover:opacity-100 transition-opacity"
+                >
+                  {CONTACT_EMAIL}
                 </a>
               </li>
             </ul>

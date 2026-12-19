@@ -230,7 +230,7 @@ export const MEDIA = {
     alt: "Archival photograph of village women and young girls seated in rows listening at an early community meeting",
     caption: "Archival photograph: women and youth attending an early community meeting",
     category: "Old Memories",
-    objectPosition: "center 35%",
+    objectPosition: "20% 30%",
   },
   j2: {
     id: "journey-j2",
@@ -295,7 +295,7 @@ export const MEDIA = {
     alt: "Archival group portrait of village families and children standing together outside a thatched hall",
     caption: "Archival photograph: families and children from the early years",
     category: "Old Memories",
-    objectPosition: "center 30%",
+    objectPosition: "center 15%",
   },
   press1: {
     id: "press-1",
